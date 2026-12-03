@@ -23,8 +23,8 @@ end
 
 # Load bootloader symbols
 set confirm off
-    add-symbol-file /home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/bootloader/bootloader.elf
+    add-symbol-file /home/marek/PlatformIO/Projects/ESP32Rampa/build/bootloader/bootloader.elf
 set confirm on
 
 # Load application symbols
-file /home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/ble_eddystone_demo.elf
+file /home/marek/PlatformIO/Projects/ESP32Rampa/build/ble_eddystone_demo.elf

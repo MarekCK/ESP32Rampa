@@ -24,6 +24,7 @@ Act as a FTMS server, and can be connected to a FTMS client MyWhoosh
 #include "freertos/FreeRTOS.h"
 #include "driver/gpio.h"
 #include "esp_err.h"
+ 
 
 #define BOOT_PIN GPIO_NUM_9
 // #define POLAR
@@ -779,54 +780,6 @@ void rouvy_send(uint16_t xpower, uint16_t xcadence) {
 }
 
 
-
-// void rouvy_send(uint16_t xpower, uint16_t xcadence) {
-
-
-//     if (!ftms_connected)
-//         return;
-//     bike_data[0] = 0x64;
-//     bike_data[1] = 0x02;
-//     xcadence *= 2;
-//     bike_data[4] = xcadence & 0xff;
-//     bike_data[5] = xcadence >> 8;
-//     bike_data[8] = xpower & 0xff;
-//     bike_data[9] = xpower >> 8;
-
-//     //esp_err_t err = 
-//     esp_ble_gatts_send_indicate(
-//         ftms_gatts_if, 
-//         ftms_conn_id, 
-//         ftms_handle_table[IDX_CHAR_VAL_BIKE_DATA], 
-//         sizeof(bike_data), 
-//         bike_data, 
-//         false);
-//     training_status[0] = 0x00;
-//     training_status[1] = 0x0c;   // Running
-
-//     esp_ble_gatts_send_indicate(
-//         ftms_gatts_if,
-//         ftms_conn_id,
-//         ftms_handle_table[IDX_CHAR_VAL_TRAINING],
-//         sizeof(training_status),
-//         training_status,
-//         false);
-
-//     hr_measurement[1] = polar_hr;
-
-//     // printf("FTMS HR=%u\n", polar_hr);
-
-//     if(hr_notify_enabled) {
-//         esp_ble_gatts_send_indicate(
-//             ftms_gatts_if,
-//             ftms_conn_id,
-//             hr_handle_table[HR_IDX_VAL],
-//             sizeof(hr_measurement),
-//             hr_measurement,
-//             false);
-//     }
-// }
-
 void FTMSTask(void *) {
     while(1) {
         TickType_t age = xTaskGetTickCount() - trainer.timestamp;
@@ -1288,7 +1241,7 @@ static void gattc_cb(esp_gattc_cb_event_t event, esp_gatt_if_t gattc_if, esp_ble
 
                     TickType_t now = xTaskGetTickCount();
 
-                    if ((now - erg_last_adjust) >= pdMS_TO_TICKS(1500)) {
+                    if ((now - erg_last_adjust) >= pdMS_TO_TICKS(500)) {
 
                         int error = (int)erg_target_power - (int)xcadey_power;
                         /*
@@ -1838,17 +1791,17 @@ static void gatts_cb(esp_gatts_cb_event_t event, esp_gatt_if_t gatts_if, esp_ble
                     erg_target_power = power;
                     elite_power = power;
 
-                    if (elite_power < 0xa0) {
-                        if (elite_power < 0x78)
-                            elite_power += 0x08;
-                        elite_power += 0x14;
-                    }
-                    else {
-                        elite_power += 0x20;
-                    }
+                    // if (elite_power < 0xa0) {
+                    //     if (elite_power < 0x78)
+                    //         elite_power += 0x08;
+                    //     elite_power += 0x14;
+                    // }
+                    // else {
+                    //     elite_power += 0x20;
+                    // }
                     erg_last_adjust = xTaskGetTickCount();
                     elite_send(elite_power & 0xff, elite_power >> 8);
-                    printf("ERG NEW target=%u elite=%ld\n", erg_target_power, (long)elite_power);
+                    // printf("ERG NEW target=%u elite=%ld\n", erg_target_power, (long)elite_power);
                 }                
 
 #ifdef CONFIG_LED_STRIP_ENABLED

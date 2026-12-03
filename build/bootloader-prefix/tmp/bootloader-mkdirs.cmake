@@ -10,18 +10,18 @@ if(NOT EXISTS "/home/marek/.espressif/v6.1/esp-idf/components/bootloader/subproj
   file(MAKE_DIRECTORY "/home/marek/.espressif/v6.1/esp-idf/components/bootloader/subproject")
 endif()
 file(MAKE_DIRECTORY
-  "/home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/bootloader"
-  "/home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix"
-  "/home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix/tmp"
-  "/home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix/src/bootloader-stamp"
-  "/home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix/src"
-  "/home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix/src/bootloader-stamp"
+  "/home/marek/PlatformIO/Projects/ESP32Rampa/build/bootloader"
+  "/home/marek/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix"
+  "/home/marek/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix/tmp"
+  "/home/marek/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix/src/bootloader-stamp"
+  "/home/marek/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix/src"
+  "/home/marek/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix/src/bootloader-stamp"
 )
 
 set(configSubDirs )
 foreach(subDir IN LISTS configSubDirs)
-    file(MAKE_DIRECTORY "/home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix/src/bootloader-stamp/${subDir}")
+    file(MAKE_DIRECTORY "/home/marek/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix/src/bootloader-stamp/${subDir}")
 endforeach()
 if(cfgdir)
-  file(MAKE_DIRECTORY "/home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix/src/bootloader-stamp${cfgdir}") # cfgdir has leading slash
+  file(MAKE_DIRECTORY "/home/marek/PlatformIO/Projects/ESP32Rampa/build/bootloader-prefix/src/bootloader-stamp${cfgdir}") # cfgdir has leading slash
 endif()

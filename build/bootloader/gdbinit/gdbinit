@@ -1,0 +1,2 @@
+source /home/marek/PlatformIO/Projects/ESP32Rampa/build/bootloader/gdbinit/symbols
+source /home/marek/PlatformIO/Projects/ESP32Rampa/build/bootloader/gdbinit/connect

@@ -39,22 +39,22 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/esp-idf/esp_hw_support/port/esp32c3/cmake_install.cmake")
+  include("/home/marek/PlatformIO/Projects/ESP32Rampa/build/esp-idf/esp_hw_support/port/esp32c3/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/esp-idf/esp_hw_support/lowpower/cmake_install.cmake")
+  include("/home/marek/PlatformIO/Projects/ESP32Rampa/build/esp-idf/esp_hw_support/lowpower/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/esp-idf/esp_hw_support/modem/cmake_install.cmake")
+  include("/home/marek/PlatformIO/Projects/ESP32Rampa/build/esp-idf/esp_hw_support/modem/cmake_install.cmake")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/marek/Dokumenty/PlatformIO/Projects/ESP32Rampa/build/esp-idf/esp_hw_support/install_local_manifest.txt"
+  file(WRITE "/home/marek/PlatformIO/Projects/ESP32Rampa/build/esp-idf/esp_hw_support/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()
